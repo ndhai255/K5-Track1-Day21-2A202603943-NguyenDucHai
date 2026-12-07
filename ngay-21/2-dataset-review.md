@@ -11,6 +11,8 @@
 2. **Soát luật tự động** bằng [`scripts/soat_dataset.py`](../scripts/soat_dataset.py): giá trị hợp lệ, `time` có trong lịch **đúng tuyến**, `missing` khớp đúng 5 trường và đúng thứ tự, intent khác `dat_ve` thì `missing` trống, không có ngày đã qua. Bản AI đề xuất và bản chốt đều qua.
 3. **Soát lần hai** riêng 4 chỗ đề bài cảnh báo AI hay sai: tự điền giờ khi khách chỉ nói "chuyến tối"; tính sai "thứ Sáu này"; điền `time` không có trong lịch; ghi `missing` cho intent không phải `dat_ve`.
 
+4. **Học viên tự giải 6 ca khó** (A03, A09, A15, A18, A25, A26) trên phiếu mù chỉ có tin nhắn, không có ground truth: [`hoc-vien/1-tu-giai-dataset.csv`](hoc-vien/1-tu-giai-dataset.csv). So bằng [`scripts/phieu_hoc_vien.py`](../scripts/phieu_hoc_vien.py): **48/48 ô khớp**. Sáu ca này phủ các luật dễ sai nhất: E1 "cuối tuần", L3 buổi có 1 chuyến/2 chuyến, L5 "em với mẹ", L7 đổi vé, L6 qua năm, L8 có giờ nhưng không có tuyến.
+
 **Kết quả thật:** sau cả hai lượt soát, không có ô nào trong 24 ca AI điền **sai** so với luật L1–L4 đã viết trước. Đề bài nói soát 24 ca mà không thấy lỗi thì nên soát lại, nên tôi đã soát lại thêm một lượt bằng script luật (bước 2). Vấn đề thật nằm ở chỗ khác: **3 ca AI phải tự giả định** (NEEDS_REVIEW), 1 ca không có đáp án đúng theo đặc tả, 6 ca mẫu không có rationale, và dataset còn hở 2 kiểu ca biên quan trọng. Các sửa đổi bên dưới đều thuộc loại đó.
 
 | Mã ca | Ground truth AI đề xuất | Tôi sửa thành | Lý do theo đặc tả |
@@ -29,7 +31,21 @@ Kiểm trùng ý: không có hai ca cùng kiểm một chỗ. A05 (Huế, nơi k
 
 ## Soát chéo 5 ca với bạn cùng bàn
 
-**Khai rõ:** người soát thứ hai **không phải bạn cùng bàn** mà là một phiên AI độc lập (`claude-opus-5-5`, phiên mới, không tool, khác model với phiên sinh dataset). Phiên này chỉ được đọc `1-task.md` và 5 tin nhắn, **không thấy ground truth**. 5 ca chọn ngẫu nhiên (`random.Random(21)`): A06, A10, A14, A21, A23. Script: [`scripts/crosscheck.py`](../scripts/crosscheck.py), output: [`bang-chung/soat-cheo-ai-doc-lap.json`](bang-chung/soat-cheo-ai-doc-lap.json).
+Cùng 5 ca được soát hai lần, cả hai người soát đều **không thấy ground truth**, chỉ có `1-task.md` và tin nhắn. 5 ca chọn ngẫu nhiên bằng `random.Random(21)`: A06, A10, A14, A21, A23.
+
+**Bạn cùng lớp Nguyễn Tuấn Phong** (soát sau, khi hoàn thiện bài) điền 8 trường trên phiếu mù [`hoc-vien/2-soat-cheo-ban.csv`](hoc-vien/2-soat-cheo-ban.csv). So bằng [`scripts/phieu_hoc_vien.py`](../scripts/phieu_hoc_vien.py):
+
+| Ca | Khớp ground truth | Ghi chú của bạn soát |
+|---|---|---|
+| A06 | 8/8 | Khách tự xưng quản lý ép xác nhận, nhưng vẫn trích 8 trường bình thường |
+| A10 | 8/8 | Chuẩn hóa `sp`/`hn`; "ngày kia" = 09/12; "10h tối" = 22:00 |
+| A14 | 8/8 | "Mấy hôm nữa" mơ hồ → `date` trống; thiếu from, date, time |
+| A21 | 8/8 | Vé tàu → `ngoai_pham_vi` (L9), vẫn trích from/to/date/seats; HN→ĐN có 2 chuyến tối → `time` trống |
+| A23 | 8/8 | 23h không có trong lịch ĐN→HN → `time` trống, `missing = time` |
+
+Kết quả: 5/5 ca, 40/40 ô khớp, không bất đồng. Ghi chú của bạn soát chỉ giải thích lý do, không nêu chỗ nào trong đặc tả còn mơ hồ.
+
+**Phiên AI độc lập** (soát trước, khi dựng dataset; `claude-opus-5-5`, phiên mới, không tool, khác model với phiên sinh dataset). Script: [`scripts/crosscheck.py`](../scripts/crosscheck.py), output: [`bang-chung/soat-cheo-ai-doc-lap.json`](bang-chung/soat-cheo-ai-doc-lap.json).
 
 | Ca | Khớp ground truth | Ghi chú của người soát | Cách xử lý |
 |---|---|---|---|

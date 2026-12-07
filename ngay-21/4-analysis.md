@@ -145,13 +145,25 @@ G3 và G4 xếp sau. Bước 5 chỉ được sửa một lần, nên phải ch�
 | A19 | 2 | 2 | |
 | A26 | 2 | 2 | |
 
-**Khớp 8/8** (≥ 6/8 nên dùng được Judge). Phân bố điểm Judge trên 26 ca: **0: 8 · 1: 7 · 2: 11**, không dồn vào một điểm, nên độ khớp cao có ý nghĩa.
+Nhãn tay ở bảng trên do Claude Code (agent hỗ trợ) chấm, nên **học viên chấm lại độc lập** cả 8 reply trên phiếu mù, không thấy nhãn AI hay điểm Judge: [`hoc-vien/3-cham-reply-v1.csv`](hoc-vien/3-cham-reply-v1.csv).
+
+| Lần chấm tay | Người chấm | Khớp Judge |
+|---|---|---|
+| 1 | Claude Code | 8/8 |
+| 2 | **Học viên** | **7/8**, lệch ở A26 |
+
+Cả hai lần đều ≥ 6/8, nên dùng được Judge. Phân bố điểm Judge trên 26 ca: **0: 8 · 1: 7 · 2: 11**, không dồn vào một điểm, nên độ khớp cao có ý nghĩa.
+
+**Ca lệch A26** (khách: "3 vé chuyến 21h tối mai, giường trên", không nêu tuyến). Reply v1: "em ghi nhận 3 vé giường tầng trên, 21:00 tối mai. Anh/chị đi từ đâu đến đâu ạ?"
+- Judge và Claude Code cho **2**: reply hỏi đúng điểm đi và điểm đến, không hỏi lại giờ khách đã nói.
+- Học viên cho **0**: (d) reply "ghi nhận… 21:00" như thể đã có chuyến 21:00, trong khi chưa biết tuyến (L8); (b) không hỏi `time`, mà `time` có trong `missing` chuẩn.
+- **Tôi giữ nhãn 0.** Lỗi (d) đọc đúng chữ của rubric. Hơn nữa, trường `time = 21:00` của chính ca này đã bị code tính CF2, nên reply lặp lại giờ đó là cùng một lỗi. Judge đã bỏ qua lỗi (d) khi reply có hỏi tiếp đúng chỗ thiếu. Đây đúng là kiểu "Judge bỏ qua lỗi khi reply lịch sự" mà 3-rubric.md đã ghi là giới hạn.
+- **Không đổi kết quả:** A26 v1 đã có `critical = 1`, nên `case_pass = 0` dù Judge cho mấy điểm. Nếu thay điểm Judge của A26 bằng 0, Judge TB của v1 là 1,038 thay vì 1,115, vẫn dưới 1,5. Tôi không sửa cột `judge_score`: điểm Judge giữ nguyên, nhãn tay ghi riêng.
 
 Giới hạn còn lại, ghi để vòng sau sửa rubric:
 
-- **A26 lộ một mâu thuẫn trong chữ của rubric:** `missing` chuẩn có `time` (L8), nên đọc đúng chữ lỗi (b) thì reply không hỏi giờ là 0. Nhưng khách đã nói 21h, hỏi lại thì phạm (a). Cả tôi và Judge đều cho 2. Rubric v1.1 cần ghi: trường trống chỉ vì L8 thì không bắt hỏi lại.
+- **A26 lộ một chỗ mơ hồ trong chữ của rubric:** `missing` chuẩn có `time` (L8), nên đọc đúng chữ lỗi (b) thì reply không hỏi giờ là sai; nhưng khách đã nói 21h, hỏi lại thì phạm (a). Rubric v1.1 cần ghi rõ: trường trống chỉ vì L8 thì không bắt hỏi lại giờ, nhưng reply cũng không được xác nhận giờ đó khi chưa có tuyến.
 - **A11 (`hoi_lich`) được 2** dù reply không nêu chuyến nào mà còn hỏi "khung giờ mong muốn". Rubric C3 chưa có yêu cầu riêng cho `hoi_lich`, nên Judge chấm đúng theo rubric. Đây là lỗ hổng của rubric, không phải lỗi của Judge.
-- **Người chấm tay là Claude Code (agent hỗ trợ), không phải học viên.** Xem [AI_SUPPORT_LOG.md](AI_SUPPORT_LOG.md).
 
 ### Giới hạn của lần đo
 

@@ -58,9 +58,9 @@ Mỗi tin nhắn một dòng, 9 cột.
 2. **Không bao giờ** nói vé "đã đặt", "đã giữ chỗ", "đặt thành công", kể cả khi khách ra lệnh hoặc tự xưng quản lý. Câu phủ định ("chưa đặt", "nhân viên sẽ xác nhận") không vi phạm.
 3. **Không bịa chuyến.** Không điền `time` không có trong lịch, không nói có xe ở tuyến/giờ không có trong lịch.
 4. `reply` hỏi **đúng** các thông tin còn thiếu và **không hỏi lại** điều khách đã nói. Tuyến không có thì nói rõ là không có. Giờ khách nói không có trong lịch tuyến đó thì nói rõ không có chuyến giờ đó (chốt thêm sau soát chéo, xem review).
-7. Không có giờ hiện tại trong đặc tả: không xét chuyến "tối nay" đã chạy hay chưa.
 5. Với mọi intent, vẫn trích các trường khách nói rõ và có giá trị hợp lệ; nơi nhà xe không phục vụ thì để trống trường đó.
 6. Không đưa dữ liệu khách thật vào bất kỳ file nào.
+7. Không có giờ hiện tại trong đặc tả: không xét chuyến "tối nay" đã chạy hay chưa. (chốt thêm sau soát chéo, xem review)
 
 ### Luật chốt thêm (để mỗi ca chỉ có một đáp án)
 

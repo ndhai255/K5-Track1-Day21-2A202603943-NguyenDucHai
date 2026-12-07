@@ -1,0 +1,7 @@
+id,input,intent,from,to,date,time,seats,seat_type,missing,ghi_chu
+A03,"Đặt 3 vé Đà Nẵng ra Hà Nội cuối tuần này, chuyến tối",dat_ve,Đà Nẵng,Hà Nội,,,3,,date;time,"E1: cuối tuần này để trống date; L3: ĐN→HN có 2 chuyến tối (18:00, 20:30) nên để trống time"
+A09,"Đặt giúp chị 2 vé giường dưới Hà Nội lên Sa Pa, chuyến tối Chủ nhật này",dat_ve,Hà Nội,Sa Pa,2026-12-13,22:00,2,duoi,,"L1: Chủ nhật này = 2026-12-13; L3: HN→Sa Pa có đúng 1 chuyến tối (22:00)"
+A15,E vs mẹ muốn đặt vé HN đi Sapa tối mai ạ,dat_ve,Hà Nội,Sa Pa,2026-12-08,22:00,2,,,"L5: E vs mẹ = 2 vé; L1: mai = 2026-12-08; L3: HN→Sa Pa có 1 chuyến tối (22:00)"
+A18,Em muốn đổi vé Hà Nội đi Sa Pa từ sáng mai sang tối mốt giúp em,doi_huy,Hà Nội,Sa Pa,2026-12-09,22:00,,,,"L7: đổi vé trích chuyến mới (tối mốt = 2026-12-09, 22:00), missing luôn trống"
+A25,Đặt 2 vé Sa Pa về Hà Nội chuyến 13h mùng 2 tháng 1 nhé,dat_ve,Sa Pa,Hà Nội,2027-01-02,13:00,2,,,"L6: mùng 2 tháng 1 lấy ngày gần nhất từ hôm nay trở đi = 2027-01-02"
+A26,"cho e 3 ve chuyen 21h toi mai, giuong tren nha",dat_ve,,,2026-12-08,,3,tren,from;to;time,"L8: chưa biết tuyến (from/to trống) nên để trống time; E10"

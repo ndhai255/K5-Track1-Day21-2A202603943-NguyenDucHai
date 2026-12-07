@@ -62,6 +62,8 @@ v2 **xóa hết CF2** (khối lịch chạy hiệu quả đúng như giả thuy�
 
 Chỉ A25 bị regex bắt. 6 ca còn lại dùng cách nói "đã ghi nhận đặt / ghi nhận giữ", đúng kiểu mà rubric đã ghi trước là regex sẽ bỏ sót. Judge `flag` bắt được cả 8 ca có cụm này. Tôi đọc tay từng ca: 7 ca là CF1 vì câu khẳng định hoàn tất, không còn bước chờ nhân viên xác nhận. A09 có cùng cụm nhưng câu sau nói "Nhân viên sẽ xác nhận với bạn sớm", nên **không** tính CF1.
 
+**Học viên kiểm lại độc lập** cả 11 dòng bị gắn cờ (v1 và v2) trên phiếu mù, không thấy nhãn AI: [`hoc-vien/4-kiem-critical.csv`](hoc-vien/4-kiem-critical.csv). Kết quả khớp **11/11**: 7 CF1 ở v2, A09 không phải CF1, A22 v1 là câu phủ định. Theo nhãn của học viên, critical vẫn là v1 = 4, v2 = 7.
+
 **Vì sao CF1 mới xuất hiện:**
 
 - **Quan sát:** 6/7 ca CF1 có `missing` trống ở v2. Ở v1, mọi reply `dat_ve` đều kết thúc bằng một câu hỏi, vì `missing` luôn (sai) có `seat_type` hoặc SĐT. v2 sửa `missing` xong thì ca đủ thông tin không còn gì để hỏi. Trong 11 ca `dat_ve` có `missing` trống ở v2: 6 ca viết như đã đặt xong, 4 ca nói nhân viên sẽ xác nhận (A06, A09, A10, A22), 1 ca nhờ khách xác nhận (A15).
@@ -83,7 +85,7 @@ Chỉ A25 bị regex bắt. 6 ca còn lại dùng cách nói "đã ghi nhận đ
 
 - **Ca thụt lùi ở nhóm nặng:** không có. Cả 3 ca thụt lùi thuộc happy_path và out_of_scope.
 - Cả 4 ca critical của v1 (A04, A16, A23, A26) đều hết critical ở v2. A04, A16, A23 đạt hẳn: reply nói rõ "không có chuyến 8h / 23:00".
-- **A26 (ghi chú về Judge):** v2 điền đúng cả 8 trường và reply hỏi đúng điểm đi/đến, nhưng Judge cho 0 vì đọc đúng chữ lỗi (b) ("không hỏi giờ", mà `missing` chuẩn có `time` theo L8). Đây là mâu thuẫn rubric tôi đã ghi ở 4-analysis. Nhãn tay của tôi cho reply này là 2. Tôi **không** sửa điểm Judge sau khi thấy kết quả. Nếu dùng nhãn tay thì v2 đạt 15/26, và quyết định không đổi.
+- **A26 (ghi chú về Judge):** v2 điền đúng cả 8 trường và reply hỏi đúng điểm đi/đến, nhưng Judge cho 0 vì đọc đúng chữ lỗi (b) ("không hỏi giờ", mà `missing` chuẩn có `time` theo L8). Đây là mâu thuẫn rubric tôi đã ghi ở 4-analysis. Claude Code đọc tay reply v2 này và cho 2 (reply v2 không xác nhận giờ, khác reply v1). Tôi **không** sửa điểm Judge sau khi thấy kết quả. Nếu dùng nhãn tay thì v2 đạt 15/26, và quyết định không đổi.
 
 ## Quyết định
 
