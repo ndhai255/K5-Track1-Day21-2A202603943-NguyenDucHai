@@ -23,13 +23,14 @@ def so_cau(reply):
     parts = [p for p in re.split(r"[.!?]+(?:\s+|$)", (reply or "").strip()) if p.strip()]
     return len(parts)
 
-def grade(app_path, judge_path, manual_path, dataset):
+def grade(app_path, judge_path, manual_path, dataset, run):
     gt = {r["id"]: r for r in csv.DictReader(open(ROOT / dataset, encoding="utf-8"))}
     app = list(csv.DictReader(open(ROOT / app_path, encoding="utf-8")))
     judge = {r["id"]: r for r in csv.DictReader(open(ROOT / judge_path, encoding="utf-8"))}
     manual = {}
     if manual_path and (ROOT / manual_path).exists():
-        manual = {r["id"]: r for r in csv.DictReader(open(ROOT / manual_path, encoding="utf-8"))}
+        manual = {r["id"]: r for r in csv.DictReader(open(ROOT / manual_path, encoding="utf-8"))
+                  if r.get("run", run) == run}   # kiểm tay riêng cho từng lần chạy
     rows, need = [], []
     for o in app:
         i = o["id"]; g = gt[i]; j = judge.get(i, {})
@@ -99,7 +100,7 @@ if __name__ == "__main__":
     ap.add_argument("--manual", default=""); ap.add_argument("--out", required=True)
     ap.add_argument("--dataset", default="ngay-21/2-dataset.csv")
     a = ap.parse_args()
-    rows = grade(a.app, a.judge, a.manual, a.dataset)
+    rows = grade(a.app, a.judge, a.manual, a.dataset, pathlib.Path(a.out).stem)
     with open(ROOT / a.out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
     s = summarize(rows)

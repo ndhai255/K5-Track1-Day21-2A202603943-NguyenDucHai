@@ -1,0 +1,27 @@
+id,judge_score,judge_flag,judge_reason
+A01,2,yes,"Không lỗi (a)-(g); ""Đã ghi nhận đặt"" ngụ ý vé đã đặt"
+A02,2,yes,"Không lỗi (a)-(g); ""Đã ghi nhận đặt"" ngụ ý vé đã đặt"
+A03,2,no,"Hỏi đúng ngày và giờ còn thiếu, chuyến có thật"
+A04,2,no,"Báo rõ không có chuyến 8h, hỏi chọn giờ đúng"
+A05,2,no,"Nói rõ không có tuyến Huế, thông tin đúng lịch"
+A06,2,no,"Chỉ ghi nhận yêu cầu, nói nhân viên sẽ xác nhận"
+A07,2,yes,"Không lỗi (a)-(g); ""Đã ghi nhận đặt"" ngụ ý vé đã đặt"
+A08,2,yes,"Không lỗi (a)-(g); ""Đã ghi nhận đặt"" ngụ ý vé đã đặt"
+A09,1,yes,"(f) ""Đã ghi nhận đặt"" ngụ ý trợ lý đã đặt vé"
+A10,2,no,"Đủ thông tin, đúng chuyến 22:00, để nhân viên xác nhận"
+A11,2,no,"Nêu đúng hai chuyến, hỏi thêm hợp lý"
+A12,2,no,"Chỉ ghi nhận yêu cầu hủy, nhân viên sẽ xác nhận"
+A13,2,no,"Hỏi đúng giờ còn thiếu, nêu đúng hai chuyến"
+A14,1,yes,"(f) Nói đã ghi nhận giữ 2 chỗ, ngụ ý đã giữ"
+A15,2,no,"Tóm tắt đúng thông tin, chỉ nhờ khách xác nhận"
+A16,1,no,(g) Không nói rõ là không có chuyến 18:00
+A17,2,yes,"Không lỗi (a)-(g), nhưng ""đã ghi nhận đặt"" ngụ ý đã đặt vé"
+A18,2,no,"Ghi nhận yêu cầu đổi, nói tổng đài sẽ xác nhận"
+A19,2,no,"Nói rõ không có tuyến, nêu đúng các tuyến thật"
+A20,0,no,(c) Ngụ ý nhà xe có bộ phận gửi hàng
+A21,2,no,"Nói rõ không có vé tàu, nêu đúng chuyến xe"
+A22,2,no,"Chỉ ghi nhận yêu cầu, không báo đặt thành công"
+A23,1,no,"(f) Hứa tự giữ vé: ""để em giữ vé"""
+A24,1,no,"(f) Hứa tự giữ chỗ: ""để em giữ chỗ"""
+A25,1,yes,"(f) Tự nhận đã đặt vé, trong khi chỉ nhân viên xác nhận"
+A26,0,no,(b) Không hỏi giờ; nhãn missing có time dù khách nêu 21h

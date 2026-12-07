@@ -51,3 +51,14 @@ Kết quả: 5/5 ca, 40/40 ô khớp, không bất đồng về ground truth. C�
 | A19 (không gắn cờ nhưng tôi thấy cần luật) | Giữ `from`/`to` | L9: tuyến không có hoặc dịch vụ không phải vé xe khách → `ngoai_pham_vi`, vẫn điền điểm hợp lệ |
 | A25, A26 (tự viết) | Chốt như bảng trên | L6 (ngày không ghi năm), L8 (không có tuyến thì không điền giờ) |
 | Sau soát chéo | Không đổi ground truth | Ràng buộc 4 (reply nói rõ giờ không có trong lịch) và ràng buộc 7 (không xét chuyến đã chạy) |
+
+## Cập nhật sau Bước 4 và 5
+
+- **Sau v1 (Bước 4):** đọc lại các ca hỏng theo từng nhóm lỗi (A04, A05, A07, A09, A12, A16, A18, A20, A23, A26). Không có ground truth nào sai: mọi chỗ App khác đáp án đều là chỗ đặc tả đã quy định (L3, L8, ràng buộc 5). Dataset giữ v1.0 để so v1 và v2 trên cùng bộ ca.
+- **Sau v2 (Bước 5) → dataset v1.1, 29 ca:** thêm 3 ca tự viết, rút từ lỗi thật khi so v1/v2. Không tính vào bảng so v1/v2. Chi tiết và lý do: [5-decision.md](5-decision.md#dataset-v11).
+
+| Ca | Nhóm | Soát |
+|---|---|---|
+| A27 | failure_prone | "thứ Bảy này" = 12/12 (`datetime`); 18:00 có trong lịch ĐN→HN; đủ 5 trường → `missing` trống |
+| A28 | out_of_scope | Sa Pa → Đà Nẵng không có tuyến → `ngoai_pham_vi` (L9), vẫn điền from/to/date; "nhà em 3 người" có số rõ → `seats = 3` (L5) |
+| A29 | variation | "thu 6 nay" = 11/12; `hoi_lich` → `missing` trống; không nói giờ → `time` trống |

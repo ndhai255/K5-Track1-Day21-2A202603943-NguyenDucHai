@@ -86,13 +86,38 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 
 ## Thông tin học viên
 
-- Họ và tên: <!-- Điền -->
-- Mã học viên: <!-- Điền -->
-- Bài đã chọn: A / B / C <!-- Chọn một -->
-- Công cụ và model dùng cho Chat App v1 và v2: <!-- Điền -->
+- Họ và tên: Nguyễn Đức Hải
+- Mã học viên: 2A202603943
+- Bài đã chọn: **A**, Trợ lý đặt vé Nhà xe Đồng Hành (đặc tả ở [docs/02-example.md](docs/02-example.md), luật chốt thêm L1–L9 ở [ngay-21/1-task.md](ngay-21/1-task.md))
+- Công cụ và model dùng cho Chat App v1 và v2: **`claude-haiku-5-5`** cho cả v1 và v2, gọi qua Claude Code CLI (`claude -p`). Mỗi lô 8 ca là một phiên mới, không tool, không đọc được repo. Giám khảo: `claude-sonnet-5-5` (phiên riêng). Chat Trợ lý: Claude Code (Claude Opus 5.5). Chi tiết ở [AI_SUPPORT_LOG](ngay-21/AI_SUPPORT_LOG.md).
 
 ## Ba dòng trả lời sếp
 
-- Kết quả v1: <!-- Điền sau khi chạy -->
-- Kết quả v2: <!-- Điền sau khi chạy -->
-- Quyết định Ship / Iterate / Revert và lý do theo luật đã chốt: <!-- Điền -->
+- Kết quả v1: **4/26 ca đạt (15%)**, có **4 lỗi nghiêm trọng**: App điền giờ chuyến không có thật (8h sáng, 23h…) vì prompt không có lịch chạy, và trường `missing` sai ở 20/26 ca. Trượt cả 4 ngưỡng.
+- Kết quả v2: **14/26 ca đạt (54%)**: `time` và `missing` đúng 100%, hết lỗi bịa chuyến. Nhưng lỗi nghiêm trọng **tăng lên 7**: reply báo khách "Đã ghi nhận đặt 2 vé…" như vé đã đặt xong. Ngoài ra ca ngoài phạm vi bị xóa hết trường (3 ca thụt lùi).
+- Quyết định: **Revert v2, chưa ship bản nào.** Luật viết trước khi chạy: lỗi nghiêm trọng tăng thì Revert dù tỷ lệ đạt tăng. Báo khách "đã đặt" sai còn đắt hơn điền sai giờ. Vòng sau giữ phần sửa lịch/`missing` của v2, thêm luật reply "AI không đặt vé, nhân viên xác nhận", đo lại trên dataset v1.1 (29 ca).
+
+## Bài làm
+
+| Bước | File | Ghi chú |
+|---|---|---|
+| 1 · Task | [ngay-21/1-task.md](ngay-21/1-task.md) | 8 trường, luật L1–L9, 10 ca biên |
+| 2 · Dataset | [ngay-21/2-dataset.csv](ngay-21/2-dataset.csv), [2-dataset-review.md](ngay-21/2-dataset-review.md) | v1.0: 26 ca, 6 nhóm (so v1/v2) · v1.1: 29 ca. Bản AI đề xuất và soát chéo ở [`ngay-21/bang-chung/`](ngay-21/bang-chung/) |
+| 3 · Rubric | [ngay-21/3-rubric.md](ngay-21/3-rubric.md), [prompts/judge.md](ngay-21/prompts/judge.md) | Commit trước `ket-qua/v1.csv` |
+| 4 · v1 | [ket-qua/v1.csv](ket-qua/v1.csv), [ngay-21/4-analysis.md](ngay-21/4-analysis.md) | Judge khớp nhãn tay 8/8 |
+| 5 · v2 | [prompts/app-v2.md](ngay-21/prompts/app-v2.md), [ket-qua/v2.csv](ket-qua/v2.csv), [ngay-21/5-decision.md](ngay-21/5-decision.md) | Revert |
+| 6 · AI log | [ngay-21/AI_SUPPORT_LOG.md](ngay-21/AI_SUPPORT_LOG.md) | |
+
+Cột của `ket-qua/v*.csv` theo header gợi ý ở [ket-qua/README.md](ket-qua/README.md) (`ok_*`, `critical`, `judge_score`, `case_pass`), cộng thêm vài cột giải thích: `c1`, `category`, `kw_flag`, `judge_flag`, `cf_reply_manual`, `cf2_time`, `cf3_date`, `n_cau`, `judge_reason`. Output thô từng lô của App và Judge nằm ở [`ket-qua/raw/`](ket-qua/raw/).
+
+Tái lập (cần Claude Code CLI):
+
+```bash
+python3 scripts/run_app.py   --prompt ngay-21/prompts/app-v1.md --out ket-qua/raw/v1_app.csv
+python3 scripts/run_judge.py --app ket-qua/raw/v1_app.csv --out ket-qua/raw/v1_judge.csv
+python3 scripts/grade.py     --app ket-qua/raw/v1_app.csv --judge ket-qua/raw/v1_judge.csv \
+                             --manual ket-qua/kiem-tay-critical.csv --out ket-qua/v1.csv
+python3 scripts/cham_ket_qua.py ket-qua/v1.csv     # đối chiếu bằng script của đề
+```
+
+v1 và v2 chạy trên 26 ca của dataset v1.0. Dataset hiện là v1.1 (29 ca), nên `cham_ket_qua.py` sẽ báo "thiếu 3 ca" (A27–A29). Đây là chủ ý: các ca này dành cho lần chạy sau.

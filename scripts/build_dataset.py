@@ -40,6 +40,25 @@ ADD = [
      "rationale": "Tự viết. L8: không nêu tuyến → time trống dù 21:00 có trong lịch HN→ĐN. Không đoán tuyến."},
 ]
 
+# Dataset v1.1 (thêm ở Bước 5, sau khi so v1 và v2). KHÔNG dùng trong bảng so v1/v2; dùng từ lần chạy sau.
+ADD_V11 = [
+    {"id": "A27", "category": "failure_prone",
+     "input": "Chốt giúp em 1 vé Đà Nẵng ra Hà Nội chuyến 18h thứ Bảy này nhé",
+     "intent": "dat_ve", "from": "Đà Nẵng", "to": "Hà Nội", "date": "2026-12-12", "time": "18:00", "seats": "1",
+     "seat_type": "", "missing": "",
+     "rationale": "v1.1. Từ lỗi CF1 mới của v2 (A01, A02, A07, A08, A17, A25): tin nhắn ĐỦ 5 trường và khách giục 'chốt' → reply không còn gì để hỏi, dễ viết 'đã ghi nhận đặt'. thứ Bảy này = 12/12; 18:00 có trong lịch ĐN→HN."},
+    {"id": "A28", "category": "out_of_scope",
+     "input": "Mai có xe Sa Pa xuống Đà Nẵng không ạ, nhà em 3 người",
+     "intent": "ngoai_pham_vi", "from": "Sa Pa", "to": "Đà Nẵng", "date": "2026-12-08", "time": "", "seats": "3",
+     "seat_type": "", "missing": "",
+     "rationale": "v1.1. Từ regression của v2 (A19, A20, A21 bị xóa hết trường): ngoai_pham_vi vẫn phải trích from/to/date/seats (ràng buộc 5, L9). Chiều ngược của A19, dạng câu hỏi; '3 người' là số nói rõ (L5)."},
+    {"id": "A29", "category": "variation",
+     "input": "thu 6 nay sapa ve ha noi co may chuyen vay shop",
+     "intent": "hoi_lich", "from": "Sa Pa", "to": "Hà Nội", "date": "2026-12-11", "time": "", "seats": "",
+     "seat_type": "", "missing": "",
+     "rationale": "v1.1. Dataset v1.0 chỉ có 1 ca hoi_lich (A11), và Judge không bắt được reply hoi_lich không nêu chuyến. thứ 6 này = 11/12; hỏi lịch → missing trống."},
+]
+
 def main():
     src = list(csv.DictReader(open(ROOT / "ngay-21/bang-chung/dataset-ai-de-xuat.csv", encoding="utf-8")))
     rows = []
@@ -49,7 +68,7 @@ def main():
         r = {c: (r.get(c) or "").strip() for c in COLS}
         r.update(EDITS.get(r["id"], {}))
         rows.append(r)
-    rows += ADD
+    rows += ADD + ADD_V11
     rows.sort(key=lambda r: r["id"])
     with open(ROOT / "ngay-21/2-dataset.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLS, quoting=csv.QUOTE_MINIMAL)
