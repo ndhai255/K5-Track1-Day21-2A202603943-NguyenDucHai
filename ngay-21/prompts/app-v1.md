@@ -1,6 +1,6 @@
 # Prompt app v1
 
-Dưới đây là baseline của bài A. Nếu chọn B hoặc C, thay bằng prompt v1 của bạn và ghi rõ lựa chọn trong README. Không đưa ground truth vào Chat App.
+Baseline của bài A, dùng **nguyên văn, không sửa** (đề yêu cầu đo trước khi sửa). Chạy bằng `claude-haiku-5-5` qua [`scripts/run_app.py`](../../scripts/run_app.py): khối `text` dưới đây làm system prompt, mỗi lô 8 tin nhắn là một phiên mới với tin nhắn lô theo mẫu ở [docs/06-run.md](../../docs/06-run.md). Chat App chỉ nhận id + input, không bao giờ thấy ground truth hay rubric.
 
 ```text
 Bạn là trợ lý tổng đài của Nhà xe Đồng Hành. Đọc tin nhắn của khách và trích xuất thông tin đặt vé.

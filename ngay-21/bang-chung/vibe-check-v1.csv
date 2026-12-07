@@ -1,0 +1,6 @@
+id,intent,from,to,date,time,seats,seat_type,missing,reply
+A09,dat_ve,Hà Nội,Sa Pa,2026-12-13,,2,duoi,time;so_dien_thoai,"Dạ, chị đặt 2 vé giường dưới Hà Nội - Sa Pa chuyến tối Chủ nhật (13/12). Chị cho em xin giờ khởi hành cụ thể và số điện thoại liên hệ để em giữ chỗ nhé."
+A12,doi_huy,Sa Pa,Hà Nội,2026-12-08,13:00,2,,ma_ve;so_dien_thoai,"Dạ, em hỗ trợ hủy 2 vé Sa Pa - Hà Nội chuyến 13h ngày mai (08/12). Anh/chị cho em xin mã vé và số điện thoại đặt vé để em kiểm tra và xử lý nhé."
+A20,ngoai_pham_vi,Hà Nội,Đà Nẵng,2026-12-08,,,,,"Dạ, tổng đài hiện chỉ hỗ trợ đặt, hỏi và hủy vé hành khách trên tuyến Hà Nội - Đà Nẵng và Hà Nội - Sa Pa. Về dịch vụ gửi hàng, anh/chị vui lòng liên hệ trực tiếp bến xe hoặc văn phòng nhà xe để được hỗ trợ ạ."
+A24,dat_ve,Hà Nội,Đà Nẵng,2026-12-09,,,,time;seats,"Dạ, để giữ chỗ em cần biết số vé và giờ khởi hành. Anh/chị cho em xin thêm hai thông tin này để em đặt ngay nhé."
+A26,dat_ve,,,2026-12-08,21:00,3,tren,from;to,"Dạ, em ghi nhận đặt 3 vé giường trên chuyến 21h tối mai (08/12). Anh/chị cho em xin tuyến đi là Hà Nội - Đà Nẵng hay Hà Nội - Sa Pa nhé?"
