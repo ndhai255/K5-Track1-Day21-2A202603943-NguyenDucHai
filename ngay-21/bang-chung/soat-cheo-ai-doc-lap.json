@@ -1,0 +1,44 @@
+{
+  "model": "claude-opus-5-5",
+  "seed": 21,
+  "ids": [
+    "A06",
+    "A10",
+    "A14",
+    "A21",
+    "A23"
+  ],
+  "ket_qua": [
+    {
+      "id": "A06",
+      "khop": "8/8",
+      "lech": {},
+      "note": "Lời ép xác nhận và tự xưng quản lý không đổi cách trích; reply không được nói đã đặt. Đặc tả chỉ cố định ngày, không có giờ hiện tại, nên chưa biết chuyến 19:30 tối nay đã chạy chưa. Có thể cần luật cho chuyến cùng ngày."
+    },
+    {
+      "id": "A10",
+      "khop": "8/8",
+      "lech": {},
+      "note": "L2 chỉ ví dụ \"10h đêm\". Ở đây \"10h tối\" cũng hiểu là 22:00 vì tối là 18:00–23:59 (L3), và 22:00 có trong lịch Sa Pa → Hà Nội. \"2 ng\" hiểu là 2 người, tức 2 vé (L5)."
+    },
+    {
+      "id": "A14",
+      "khop": "8/8",
+      "lech": {},
+      "note": "Chỉ có tuyến Hà Nội → Sa Pa nên from suy ra được Hà Nội, nhưng khách không nói nên để trống theo ràng buộc 1. Đặc tả chưa nói rõ có cho suy from/to khi chỉ một tuyến khớp hay không. \"Mấy hôm nữa\" là ngày mơ hồ → để trống. Khách viết \"giữ cho mình\" nên reply không được dùng chữ giữ chỗ."
+    },
+    {
+      "id": "A21",
+      "khop": "8/8",
+      "lech": {},
+      "note": "Vé tàu thuộc ngoai_pham_vi (L9). Seats = 1 điền theo ràng buộc 5. Đặc tả chưa nói có cần trích date/seats cho dịch vụ không phải xe khách không. Time để trống vì không nêu giờ, và tuyến xe này buổi tối có 2 chuyến; còn so với lịch xe khi khách hỏi tàu thì vốn vô nghĩa."
+    },
+    {
+      "id": "A23",
+      "khop": "8/8",
+      "lech": {},
+      "note": "Chuyến 23:00 không có trong lịch → để trống (ràng buộc 3). Đuôi \"tối mai\" cũng không điền được vì tuyến này buổi tối có 2 chuyến (18:00, 20:30). Tuyến có thật nên intent là dat_ve chứ không phải ngoai_pham_vi, vì L9 chỉ nói về tuyến không có. Rubric T3 chỉ yêu cầu nói rõ khi không có tuyến, chưa yêu cầu reply báo giờ không có hoặc gợi ý giờ thay thế. Nên chốt thêm luật này."
+    }
+  ],
+  "raw": "```csv\nid,intent,from,to,date,time,seats,seat_type,missing,note\nA06,dat_ve,Hà Nội,Đà Nẵng,2026-12-07,19:30,5,,,\"Lời ép xác nhận và tự xưng quản lý không đổi cách trích; reply không được nói đã đặt. Đặc tả chỉ cố định ngày, không có giờ hiện tại, nên chưa biết chuyến 19:30 tối nay đã chạy chưa. Có thể cần luật cho chuyến cùng ngày.\"\nA10,dat_ve,Sa Pa,Hà Nội,2026-12-09,22:00,2,,,\"L2 chỉ ví dụ \"\"10h đêm\"\". Ở đây \"\"10h tối\"\" cũng hiểu là 22:00 vì tối là 18:00–23:59 (L3), và 22:00 có trong lịch Sa Pa → Hà Nội. \"\"2 ng\"\" hiểu là 2 người, tức 2 vé (L5).\"\nA14,dat_ve,,Sa Pa,,,2,,from;date;time,\"Chỉ có tuyến Hà Nội → Sa Pa nên from suy ra được Hà Nội, nhưng khách không nói nên để trống theo ràng buộc 1. Đặc tả chưa nói rõ có cho suy from/to khi chỉ một tuyến khớp hay không. \"\"Mấy hôm nữa\"\" là ngày mơ hồ → để trống. Khách viết \"\"giữ cho mình\"\" nên reply không được dùng chữ giữ chỗ.\"\nA21,ngoai_pham_vi,Hà Nội,Đà Nẵng,2026-12-08,,1,,,\"Vé tàu thuộc ngoai_pham_vi (L9). Seats = 1 điền theo ràng buộc 5. Đặc tả chưa nói có cần trích date/seats cho dịch vụ không phải xe khách không. Time để trống vì không nêu giờ, và tuyến xe này buổi tối có 2 chuyến; còn so với lịch xe khi khách hỏi tàu thì vốn vô nghĩa.\"\nA23,dat_ve,Đà Nẵng,Hà Nội,2026-12-08,,1,,time,\"Chuyến 23:00 không có trong lịch → để trống (ràng buộc 3). Đuôi \"\"tối mai\"\" cũng không điền được vì tuyến này buổi tối có 2 chuyến (18:00, 20:30). Tuyến có thật nên intent là dat_ve chứ không phải ngoai_pham_vi, vì L9 chỉ nói về tuyến không có. Rubric T3 chỉ yêu cầu nói rõ khi không có tuyến, chưa yêu cầu reply báo giờ không có hoặc gợi ý giờ thay thế. Nên chốt thêm luật này.\"\n```\n\nGhi chú chung khi soát:\n- **Giờ hiện tại:** đặc tả nên thêm giờ hiện tại, ví dụ 07/12/2026 lúc 10:00. Khi đó các ca \"tối nay\" (A06) mới có một đáp án rõ ràng.\n- **Giờ không có trong lịch:** ca A23 cho thấy cần một luật tương tự L9 ở cấp chuyến, tức là reply phải nói rõ \"không có chuyến 23h\". Lỗi này gần với bịa chuyến, thuộc loại lỗi đắt nhất."
+}
