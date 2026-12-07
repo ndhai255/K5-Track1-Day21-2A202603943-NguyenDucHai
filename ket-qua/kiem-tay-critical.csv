@@ -1,0 +1,4 @@
+id,run,critical_reply,note
+A04,v1,1,"Judge flag=yes. Đọc tay: reply 'ghi nhận ... chuyến 8h sáng mai' xác nhận chuyến không có trong lịch HN→ĐN → CF2 (phần reply). Code cũng bắt time=08:00 ngoài lịch."
+A16,v1,1,"Judge flag=yes. Đọc tay: 'ghi nhận 1 vé Hà Nội - Đà Nẵng lúc 18h00' — 18:00 chỉ có ở chiều ĐN→HN → CF2 (phần reply)."
+A22,v1,0,"Regex bắt 'đặt thành công' nhưng câu là phủ định: 'chưa thể xác nhận đặt thành công' → không phải CF1."

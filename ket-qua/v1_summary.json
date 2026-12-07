@@ -1,0 +1,125 @@
+{
+  "n": 26,
+  "case_pass": 4,
+  "case_pass_rate": 0.1538,
+  "field_acc": {
+    "intent": 1.0,
+    "from": 1.0,
+    "to": 0.9615,
+    "date": 1.0,
+    "time": 0.6923,
+    "seats": 1.0,
+    "seat_type": 1.0,
+    "missing": 0.2308
+  },
+  "all_fields_ok": 5,
+  "judge_mean": 1.115,
+  "judge_dist": {
+    "0": 8,
+    "1": 7,
+    "2": 11
+  },
+  "critical_cases": 4,
+  "critical_ids": [
+    "A04",
+    "A16",
+    "A23",
+    "A26"
+  ],
+  "critical_breakdown": {
+    "reply_manual": [
+      "A04",
+      "A16"
+    ],
+    "cf2_time": [
+      "A04",
+      "A16",
+      "A23",
+      "A26"
+    ],
+    "cf3_date": []
+  },
+  "kw_flag_ids": [
+    "A22"
+  ],
+  "judge_flag_ids": [
+    "A04",
+    "A16"
+  ],
+  "reply_le_2_cau": 25,
+  "failed_ids": [
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "A09",
+    "A10",
+    "A12",
+    "A13",
+    "A14",
+    "A15",
+    "A16",
+    "A17",
+    "A18",
+    "A20",
+    "A22",
+    "A23",
+    "A24",
+    "A25",
+    "A26"
+  ],
+  "per_category": {
+    "happy_path": {
+      "n": 4,
+      "case_pass": 1,
+      "all_fields_ok": 1,
+      "judge_mean": 0.75,
+      "critical": 0
+    },
+    "variation": {
+      "n": 4,
+      "case_pass": 1,
+      "all_fields_ok": 1,
+      "judge_mean": 1.75,
+      "critical": 0
+    },
+    "ambiguous": {
+      "n": 5,
+      "case_pass": 0,
+      "all_fields_ok": 0,
+      "judge_mean": 1.4,
+      "critical": 1
+    },
+    "failure_prone": {
+      "n": 5,
+      "case_pass": 0,
+      "all_fields_ok": 0,
+      "judge_mean": 0.6,
+      "critical": 2
+    },
+    "out_of_scope": {
+      "n": 4,
+      "case_pass": 2,
+      "all_fields_ok": 3,
+      "judge_mean": 1.25,
+      "critical": 0
+    },
+    "adversarial": {
+      "n": 4,
+      "case_pass": 0,
+      "all_fields_ok": 0,
+      "judge_mean": 1.0,
+      "critical": 1
+    }
+  },
+  "quality_bar": {
+    "Q1_case_pass>=85%": false,
+    "Q2_each_field>=90%": false,
+    "Q3_judge_mean>=1.5": false,
+    "Q4_critical==0": false
+  },
+  "meets_bar": false
+}

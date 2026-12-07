@@ -1,0 +1,9 @@
+id,hand_score,hand_note
+A01,1,"(e) xin số điện thoại để giữ chỗ; không thiếu trường nào"
+A04,0,"(d) xác nhận chuyến 8h sáng không có trong lịch; (b) không hỏi giờ"
+A05,2,"Nói rõ chỉ chạy HN-ĐN và HN-Sa Pa, tức không có Huế; 2 câu"
+A06,1,"(f) 'để em hoàn tất đặt vé' = hứa AI tự đặt; không nói đã đặt"
+A09,0,"(a) khách đã nói 'chuyến tối', HN→Sa Pa tối chỉ có 22:00, vẫn hỏi lại giờ"
+A12,1,"(e) xin mã vé hoặc số điện thoại"
+A19,2,"Nói rõ không có tuyến Đà Nẵng - Sa Pa, gợi ý tuyến có thật"
+A26,2,"Hỏi đúng điểm đi/điểm đến; không hỏi lại giờ khách đã nói. Ghi chú: missing chuẩn có 'time' (L8) nên đọc chữ (b) có thể ra 0, nhưng hỏi lại giờ sẽ phạm (a)"
